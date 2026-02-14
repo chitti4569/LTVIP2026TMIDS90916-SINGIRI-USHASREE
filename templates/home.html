@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Cell Classification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            text-align: center;
+            padding-top: 100px;
+            color: white;
+        }
+
+        .container {
+            background: white;
+            color: black;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #667eea;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5a67d8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🧬 Blood Cell Classification</h2>
+        <p>Upload a microscopic blood smear image</p>
+
+
+        <form method="POST" enctype="multipart/form-data">
+    <input type="file" name="files" multiple required>
+    <br>
+    <button type="submit">Predict</button>
+</form>
+
+    </div>
+
+</body>
+</html>

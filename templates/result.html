@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+        .card {
+            display: inline-block;
+            margin: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            width: 250px;
+        }
+        img {
+            width: 200px;
+            border-radius: 8px;
+        }
+        .invalid {
+            color: red;
+            font-weight: bold;
+        }
+        .valid {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Prediction Results</h2>
+
+{% for item in results %}
+<div class="card">
+    {% if item.image %}
+        <img src="data:image/png;base64,{{ item.image }}">
+    {% endif %}
+
+    {% if item.label == "OUT OF DATASET" %}
+        <p class="invalid">OUT OF DATASET</p>
+    {% else %}
+        <p class="valid">{{ item.label }}</p>
+        <p>{{ item.confidence }}</p>
+    {% endif %}
+</div>
+{% endfor %}
+
+<br>
+<a href="/">Upload More Images</a>
+
+</body>
+</html>
